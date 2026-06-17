@@ -2,47 +2,75 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Array con i dati dei nostri 4 Digimon
-$digimons = [
-    'agumon'   => [
-        'nome' => 'Agumon', 
-        'immagine' => 'agumon.png', 
-        'descrizione' => 'Agumon è un Digimon rettile e il fedele partner di Tai Kamiya. È sempre affamato, coraggioso e pronto a proteggere i suoi amici. La sua mossa speciale è il Baby Flame (Baby Meteora)!'
-    ],
-    'veemon'   => [
-        'nome' => 'Veemon', 
-        'immagine' => 'veemon.png', 
-        'descrizione' => 'Veemon è un piccolo e vivace Digimon drago, compagno di Davis Motomiya. È in grado di utilizzare il potere delle Digiuova per effettuare le Armordigievoluzioni.'
-    ],
-    'guilmon'  => [
-        'nome' => 'Guilmon', 
-        'immagine' => 'guilmon.png', 
-        'descrizione' => 'Creato dalla fantasia di Takato Matsuki, Guilmon è un Digimon con un enorme potenziale distruttivo, ma con la mentalità innocente di un cucciolo curioso.'
-    ],
-    'shoutmon' => [
-        'nome' => 'Shoutmon', 
-        'immagine' => 'shoutmon.png', 
-        'descrizione' => 'Il futuro Re dei Digimon! Accompagnato da Taiki Kudo, Shoutmon è un Digimon super energico, e appassionato di musica, armato di un microfono che usa come bastone in combattimento.'
-    ],
-];
 
-Route::get('/', function () use ($digimons) {
-    return view('home', ['digimons' => $digimons]);
-})->name('home');
+Route::get('/', function () {
+    $digimon = [
+        ['mon' => 'Agumon', 'type' => 'Reptile', 'level' => 'Rookie', 'img' => 'agumon.png'],
+        ['mon' => 'Veemon', 'type' => 'Dragon', 'level' => 'Rookie', 'img' => 'veemon.png'],
+        ['mon' => 'Guilmon', 'type' => 'Dragon', 'level' => 'Rookie', 'img' => 'guilmon.png'],
+        ['mon' => 'Shoutmon', 'type' => 'Dragon', 'level' => 'Rookie', 'img' => 'shoutmon.png'],
+    ];
+
+    return view('home', ['home_digimon' => $digimon]);
+});
 
 Route::get('/chi-siamo', function () {
-    return view('chi-siamo');
-})->name('chi-siamo');
+    $users = [
+        ['name' => 'Tai', 'surname' => 'Kamiya', 'digimon' => 'Agumon'],
+        ['name' => 'Davis', 'surname' => 'Motomiya', 'digimon' => 'Veemon'],
+        ['name' => 'Takato', 'surname' => 'Matsuki', 'digimon' => 'Guilmon'],
+        ['name' => 'Taiki', 'surname' => 'Kudou', 'digimon' => 'Shoutmon'],
+    ];
+    return view('chi-siamo', ['users'=>$users]);
+
+});
+
+Route::get('/chi-siamo/dettagli/{name}', function ($name) {
+    $users = [
+        'Tai' => ['name' => 'Tai', 'surname' => 'Kamiya', 'digimon' => 'Agumon'],
+        'Davis' => ['name' => 'Davis', 'surname' => 'Motomiya', 'digimon' => 'Veemon'],
+        'Takato' => ['name' => 'Takato', 'surname' => 'Matsuki', 'digimon' => 'Guilmon'],
+        'Taiki' => ['name' => 'Taiki', 'surname' => 'Kudou', 'digimon' => 'Shoutmon'],
+    ];
+
+    foreach ($users as $user) {
+        if ($name === $user['name']) {
+            return view('chi-siamo-dettagli', ['user' => $user]);
+        }
+    }
+})->name('chisiamodettagli');
 
 Route::get('/servizi', function () {
-    return view('servizi');
-})->name('servizi');
 
-// Rotta parametrica per il singolo articolo
-Route::get('/digimon/{id}', function ($id) use ($digimons) {
-    // Se l'id non esiste nell'array, diamo errore 404
-    if (!array_key_exists($id, $digimons)) {
-        abort(404);
+    return view('servizi');
+    
+});
+
+Route::get('/digidex', function () {
+
+    $digimon = [
+        ['mon' => 'Agumon', 'type' => 'Reptile', 'level' => 'Rookie', 'img' => 'agumon.png'],
+        ['mon' => 'Veemon', 'type' => 'Dragon', 'level' => 'Rookie', 'img' => 'veemon.png'],
+        ['mon' => 'Guilmon', 'type' => 'Dragon', 'level' => 'Rookie', 'img' => 'guilmon.png'],
+        ['mon' => 'Shoutmon', 'type' => 'Dragon', 'level' => 'Rookie', 'img' => 'shoutmon.png'],
+    ];
+    return view('digimon.digidex', ['digidex'=>$digimon]);
+})->name('digimon.list');
+
+Route::get('/digimon/dettagli/{mon}', function ($mon) {
+    $digimons = [
+        ['mon' => 'Agumon', 'type' => 'Reptile', 'level' => 'Rookie', 'img' => 'agumon.png'],
+        ['mon' => 'Veemon', 'type' => 'Dragon', 'level' => 'Rookie', 'img' => 'veemon.png'],
+        ['mon' => 'Guilmon', 'type' => 'Dragon', 'level' => 'Rookie', 'img' => 'guilmon.png'],
+        ['mon' => 'Shoutmon', 'type' => 'Dragon', 'level' => 'Rookie', 'img' => 'shoutmon.png'],
+    ];
+    foreach ($digimons as $singolo_digimon) {
+        
+        if ($mon === $singolo_digimon['mon']) {
+            
+            return view('digimon.digimon-dettagli', ['digimon' => $singolo_digimon]);
+        }
     }
-    return view('dettaglio', ['digimon' => $digimons[$id]]);
-})->name('digimon.dettaglio');
+    
+
+})->name('digimon.dettagli');
