@@ -12,7 +12,7 @@ Route::get('/', function () {
     ];
 
     return view('home', ['home_digimon' => $digimon]);
-});
+})->name('home');
 
 Route::get('/chi-siamo', function () {
     $users = [
@@ -23,7 +23,7 @@ Route::get('/chi-siamo', function () {
     ];
     return view('chi-siamo', ['users'=>$users]);
 
-});
+})->name('chisiamo');
 
 Route::get('/chi-siamo/dettagli/{name}', function ($name) {
     $users = [
